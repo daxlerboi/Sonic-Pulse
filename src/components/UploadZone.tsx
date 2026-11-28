@@ -9,7 +9,7 @@ export function UploadZone({ onFileSelect, isProcessing }: UploadZoneProps) {
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop, accept: { 'audio/*': ['.mp3','.wav','.flac','.m4a','.aac','.ogg','.opus'] },
     multiple: false, disabled: isProcessing, noClick: true, noKeyboard: true
-  });
+  } as any);
   return <div {...getRootProps()} className={`relative rounded-2xl border border-dashed p-8 md:p-12 text-center transition-all ${isDragActive?'border-cyan-300 bg-cyan-300/10':'border-white/15 bg-black/20 hover:border-cyan-300/50'} ${isProcessing?'opacity-60':''}`}>
     <input {...getInputProps()} aria-label="Choose audio file"/>
     <motion.div animate={{y:isDragActive?-4:0}} className="mx-auto w-16 h-16 rounded-2xl bg-cyan-300/10 text-cyan-300 flex items-center justify-center mb-5"><UploadCloud size={30}/></motion.div>
